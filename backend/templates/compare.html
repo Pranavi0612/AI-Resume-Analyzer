@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Comparison Results</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .comparison-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .comparison-table th {
+            background-color: #173B67;
+            color: white;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f6fa;
+        }
+
+        .best-resume {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            border-radius: 8px;
+        }
+
+        .best-resume h2 {
+            color: #2e7d32;
+        }
+
+        .skills {
+            max-width: 250px;
+            overflow-wrap: anywhere;
+        }
+
+        .action-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background-color: #173B67;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .action-button:hover {
+            background-color: #24558c;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-container {
+                width: 95%;
+                padding: 10px;
+                overflow-x: auto;
+            }
+
+            .comparison-table {
+                min-width: 700px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>AI RESUME COMPARISON REPORT</h1>
+
+    <div class="comparison-container">
+
+        <h2>Resume Comparison Results</h2>
+
+        <p>
+            The following table compares each uploaded resume
+            against the same job description.
+        </p>
+
+        <table class="comparison-table">
+
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Resume Name</th>
+                    <th>Skill Match</th>
+                    <th>Text Similarity</th>
+                    <th>Semantic Similarity</th>
+                    <th>Overall Score</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for result in comparison_results %}
+
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ result.filename }}</td>
+
+                    <td>{{ result.skill_score }}%</td>
+
+                    <td>{{ result.text_score }}%</td>
+
+                    <td>{{ result.semantic_score }}%</td>
+
+                    <td><b>{{ result.overall_score }}%</b></td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        <div class="best-resume">
+
+            <h2>Highest Matching Resume</h2>
+
+            <h3>{{ best_resume.filename }}</h3>
+
+            <p>
+                <b>Overall Match Score:</b>
+                {{ best_resume.overall_score }}%
+            </p>
+
+            <p>
+                <b>Skill Match:</b>
+                {{ best_resume.skill_score }}%
+            </p>
+
+            <p>
+                <b>Text Similarity:</b>
+                {{ best_resume.text_score }}%
+            </p>
+
+            <p>
+                <b>Semantic Similarity:</b>
+                {{ best_resume.semantic_score }}%
+            </p>
+
+            <p>
+                <b>Matched Skills:</b>
+
+                {% if best_resume.matched_skills %}
+                    {{ best_resume.matched_skills | join(', ') }}
+                {% else %}
+                    No matching skills detected
+                {% endif %}
+            </p>
+
+        </div>
+
+        <a href="/" class="action-button">
+            Analyze More Resumes
+        </a>
+
+    </div>
+
+</body>
+</html>

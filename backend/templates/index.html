@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>AI RESUME ANALYZER</h1>
+
+    <!-- Single Resume Analysis -->
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+        <h2>Upload Your Resume</h2>
+
+        <label for="resume"><b>Select Resume PDF:</b></label>
+
+        <input
+            type="file"
+            id="resume"
+            name="resume"
+            accept=".pdf"
+            required
+        >
+
+        <h3>Enter Job Description</h3>
+
+        <textarea
+            name="job_description"
+            rows="8"
+            placeholder="Paste job description here..."
+            required
+        ></textarea>
+
+        <button type="submit">Analyze Resume</button>
+
+    </form>
+
+
+    <!-- Multiple Resume Comparison -->
+
+    <form action="/compare" method="POST" enctype="multipart/form-data">
+
+        <h2>Compare Multiple Resumes</h2>
+
+        <p>Upload multiple PDF resumes to find which one best matches the job description.</p>
+
+        <label for="resumes"><b>Select Multiple Resume PDFs:</b></label>
+
+        <input
+            type="file"
+            id="resumes"
+            name="resumes"
+            accept=".pdf"
+            multiple
+            required
+        >
+
+        <h3>Enter Job Description</h3>
+
+        <textarea
+            name="job_description"
+            rows="8"
+            placeholder="Paste the common job description here..."
+            required
+        ></textarea>
+
+        <button type="submit">Compare Resumes</button>
+
+    </form>
+
+</body>
+</html>

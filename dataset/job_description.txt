@@ -1,0 +1,11 @@
+Job Role: Python Developer
+
+Required Technical Skills:
+
+Python
+SQL
+Machine Learning
+Flask
+MongoDB
+HTML
+CSS
