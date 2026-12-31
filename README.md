@@ -130,3 +130,16 @@ GitHub: https://github.com/Pranavi0612
 ---
 
 *This project was developed as an academic project to apply Machine Learning and NLP concepts to resume analysis.*
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png.jpeg)
+
+### Resume Analysis Results
+![Results](screenshots/results.png.jpeg)
+
+### Resume Comparison
+![Comparison](screenshots/comparison.png.jpeg)
+
+### Downloadable PDF Report
+![PDF Report](screenshots/report.png.jpeg)
